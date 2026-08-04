@@ -6,246 +6,205 @@
 <title>Santosh Managanvi — Software Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:        #0B1220;
-    --surface:   #121B2E;
-    --surface-2: #17233A;
-    --line:      #223050;
-    --text:      #E7ECF5;
-    --muted:     #8CA0C2;
-    --accent:    #5EEAD4;
-    --accent-2:  #FBBF66;
-    --danger:    #FF7A7A;
-    --radius:    10px;
+    --paper:     #F6F1E9;
+    --paper-2:   #EFE7D8;
+    --ink:       #2A2622;
+    --ink-soft:  #6B6459;
+    --line:      #DCD2BE;
+    --rust:      #B5502E;
+    --olive:     #5C6B4F;
+    --card:      #FCFAF4;
+    --radius:    3px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:var(--bg);
-    color:var(--text);
+    background:var(--paper);
+    color:var(--ink);
     font-family:'Inter',sans-serif;
-    line-height:1.6;
+    line-height:1.65;
   }
-  ::selection{background:var(--accent);color:#04140F;}
+  ::selection{background:var(--rust);color:var(--paper);}
   a{color:inherit;}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;font-weight:600;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:840px;margin:0 auto;padding:0 28px;}
 
-  /* ---------- top bar ---------- */
+  /* ---------- header ---------- */
   .topbar{
-    position:sticky;top:0;z-index:50;
-    background:rgba(11,18,32,0.85);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
+    border-bottom:2px solid var(--ink);
+    padding:18px 0;
   }
   .topbar-inner{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 24px;max-width:980px;margin:0 auto;
+    display:flex;align-items:baseline;justify-content:space-between;
+    max-width:840px;margin:0 auto;padding:0 28px;
   }
-  .brand{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;color:var(--accent);}
-  .brand span{color:var(--muted);}
-  nav{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
-  nav a{text-decoration:none;transition:color .15s;}
-  nav a:hover{color:var(--accent);}
-  @media (max-width:640px){ nav{gap:14px;font-size:12px;} }
+  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;}
+  .brand .dot{color:var(--rust);}
+  nav{display:flex;gap:24px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+  nav a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s,color .15s;}
+  nav a:hover{color:var(--rust);border-color:var(--rust);}
+  @media (max-width:600px){nav{gap:14px;font-size:11px;}}
 
-  /* ---------- hero / terminal ---------- */
-  .hero{padding:64px 0 40px;}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent-2);
-    letter-spacing:.06em;margin-bottom:14px;
+  /* ---------- hero ---------- */
+  .hero{padding:70px 0 50px;}
+  .index-no{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--rust);
+    letter-spacing:.08em;margin-bottom:16px;text-transform:uppercase;
   }
-  .hero h1{font-size:44px;font-weight:700;letter-spacing:-0.01em;}
-  .hero h1 .hl{color:var(--accent);}
-  .hero p.lede{color:var(--muted);font-size:16px;max-width:60ch;margin-top:14px;}
-
-  .terminal{
-    margin-top:34px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:0 20px 60px -30px rgba(0,0,0,.6);
+  .hero h1{
+    font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-0.01em;
   }
-  .term-bar{
-    display:flex;align-items:center;gap:8px;
-    padding:10px 14px;border-bottom:1px solid var(--line);
-    background:var(--surface-2);
+  .hero h1 em{font-style:italic;color:var(--rust);}
+  .hero .role{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink-soft);
+    margin-top:18px;
   }
-  .dot{width:10px;height:10px;border-radius:50%;}
-  .dot.r{background:#FF5F56;} .dot.y{background:#FFBD2E;} .dot.g{background:#27C93F;}
-  .term-title{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
-  .term-body{padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#C9D6EC;}
-  .term-body .prompt{color:var(--accent);}
-  .term-body .path{color:var(--accent-2);}
-  .term-line{margin:0 0 6px;white-space:pre-wrap;}
-  #typed::after{content:"▍";color:var(--accent);animation:blink 1s step-start infinite;}
-  @keyframes blink{50%{opacity:0;}}
-  .term-out{color:var(--muted);margin-top:2px;}
+  .hero p.lede{
+    font-size:16.5px;color:var(--ink-soft);max-width:62ch;margin-top:20px;
+  }
+  .hero-rule{height:1px;background:var(--line);margin-top:44px;}
 
   /* ---------- section shell ---------- */
-  section{padding:56px 0;border-top:1px solid var(--line);}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;}
-  .sec-num{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:13px;}
-  .sec-head h2{font-size:24px;}
+  section{padding:52px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:32px;}
+  .sec-idx{font-family:'IBM Plex Mono',monospace;color:var(--rust);font-size:13px;}
+  .sec-head h2{font-size:27px;}
 
   /* ---------- about / stack ---------- */
-  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;}
-  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
-  .about-grid p{color:var(--muted);font-size:15px;}
-  .stackfile{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:0;overflow:hidden;height:fit-content;
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;}
+  @media (max-width:720px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid > p{color:var(--ink-soft);font-size:15.5px;}
+  .skill-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;
   }
-  .stackfile .term-bar .term-title{margin-left:0;}
-  .stack-body{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;}
-  .stack-key{color:var(--accent-2);}
-  .stack-str{color:#B7F5C8;}
-  .stack-group{margin-bottom:10px;}
-  .stack-group .label{color:var(--muted);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
-  .pill-row{display:flex;flex-wrap:wrap;gap:6px;}
-  .pill{
-    font-family:'JetBrains Mono',monospace;font-size:12px;
-    background:var(--surface-2);border:1px solid var(--line);
-    padding:4px 9px;border-radius:6px;color:var(--text);
+  .skill-group{margin-bottom:16px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--olive);margin-bottom:8px;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{
+    font-family:'Inter',sans-serif;font-size:13px;
+    border:1px solid var(--ink);padding:4px 11px;border-radius:20px;
+    background:transparent;
   }
 
   /* ---------- projects ---------- */
   .proj{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    margin-bottom:18px;overflow:hidden;transition:border-color .15s, transform .15s;
+    border-top:1px solid var(--line);
+    padding:30px 0;
+    display:grid;grid-template-columns:70px 1fr;gap:22px;
   }
-  .proj:hover{border-color:var(--accent);transform:translateY(-2px);}
-  .proj-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--surface-2);}
-  .proj-tab{
-    padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
-    border-right:1px solid var(--line);
-  }
-  .proj-tab.active{color:var(--accent);background:var(--surface);}
-  .proj-body{padding:20px 22px;}
-  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
-  .proj-top h3{font-size:19px;}
+  .proj:first-of-type{border-top:none;padding-top:0;}
+  @media (max-width:600px){.proj{grid-template-columns:1fr;gap:8px;}}
+  .proj-idx{font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);font-size:13px;padding-top:4px;}
+  .proj-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .proj-top h3{font-size:21px;}
   .proj-flag{
-    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#04140F;
-    background:var(--accent);padding:2px 8px;border-radius:20px;font-weight:700;
-    letter-spacing:.04em;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#fff;
+    background:var(--rust);padding:2px 9px;border-radius:20px;letter-spacing:.03em;
   }
-  .proj-stack{margin:10px 0 12px;display:flex;flex-wrap:wrap;gap:6px;}
-  .proj ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;}
-  .proj li{margin-bottom:4px;}
-  .proj-links{margin-top:14px;display:flex;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
-  .proj-links a{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);}
+  .proj-stack{margin:6px 0 12px;display:flex;flex-wrap:wrap;gap:6px;}
+  .proj-stack span{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--olive);
+    border-bottom:1px dotted var(--olive);
+  }
+  .proj ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:15px;}
+  .proj li{margin-bottom:5px;}
 
-  /* ---------- education / certs ---------- */
-  .edu-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
-  .edu-item:last-child{border-bottom:none;}
-  .edu-tag{
-    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-2);
-    white-space:nowrap;padding-top:3px;min-width:110px;
-  }
-  .edu-body h3{font-size:16px;margin-bottom:4px;}
-  .edu-body p{margin:0;color:var(--muted);font-size:14px;}
+  /* ---------- education ---------- */
+  .edu-item{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);}
+  .edu-item:first-of-type{border-top:none;padding-top:0;}
+  @media (max-width:600px){.edu-item{grid-template-columns:1fr;gap:6px;}}
+  .edu-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--rust);padding-top:3px;}
+  .edu-body h3{font-size:17px;margin-bottom:5px;font-family:'Fraunces',serif;font-weight:600;}
+  .edu-body p{margin:0;color:var(--ink-soft);font-size:14.5px;}
 
   /* ---------- contact ---------- */
   .contact-box{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px;text-align:center;
+    background:var(--ink);color:var(--paper);
+    border-radius:var(--radius);
+    padding:44px 36px;text-align:center;
   }
-  .contact-box h2{font-size:22px;margin-bottom:10px;}
-  .contact-box p{color:var(--muted);margin-bottom:20px;}
+  .contact-box h2{font-size:30px;color:var(--paper);margin-bottom:12px;}
+  .contact-box p{color:#C9C2B4;margin-bottom:26px;font-size:15px;}
   .contact-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
   .btn{
-    font-family:'JetBrains Mono',monospace;font-size:13px;text-decoration:none;
-    padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);
+    font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;
+    padding:11px 20px;border-radius:20px;border:1px solid #6A6355;color:var(--paper);
     transition:all .15s;
   }
-  .btn.primary{background:var(--accent);color:#04140F;border-color:var(--accent);font-weight:600;}
-  .btn:hover{border-color:var(--accent);color:var(--accent);}
-  .btn.primary:hover{opacity:.9;color:#04140F;}
+  .btn.primary{background:var(--rust);color:#fff;border-color:var(--rust);}
+  .btn:hover{border-color:var(--paper);}
+  .btn.primary:hover{opacity:.88;}
 
-  footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;}
-
-  .note{
-    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--danger);
-    background:rgba(255,122,122,.08);border:1px dashed var(--danger);
-    padding:8px 12px;border-radius:6px;margin-top:10px;display:inline-block;
-  }
+  footer{padding:30px 0 46px;text-align:center;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:12px;}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">santosh<span>.dev</span></div>
+    <div class="brand">Santosh Managanvi<span class="dot">.</span></div>
     <nav>
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#education">education</a>
-      <a href="#contact">contact</a>
+      <a href="#about">About</a>
+      <a href="#projects">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </div>
 
 <header class="wrap hero">
-  <div class="eyebrow">// available for opportunities</div>
-  <h1>Santosh Managanvi<br>Building on the <span class="hl">MERN</span> stack.</h1>
-  <p class="lede">Computer Science Engineering student at Acharya Institute of Technology with hands-on experience in web development, and a strong foundation in Java, JavaScript, Data Structures, and Object-Oriented Programming. Passionate about building scalable software solutions.</p>
-
-  <div class="terminal">
-    <div class="term-bar">
-      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-      <div class="term-title">santosh@portfolio — zsh</div>
-    </div>
-    <div class="term-body">
-      <p class="term-line"><span class="prompt">➜</span> <span class="path">~</span> whoami</p>
-      <p class="term-line" id="typed"></p>
-    </div>
-  </div>
+  <div class="index-no">Portfolio — 2026</div>
+  <h1>Full-stack developer,<br><em>building</em> on MERN.</h1>
+  <div class="role">Computer Science Engineering · Acharya Institute of Technology, Bengaluru</div>
+  <p class="lede">Hands-on experience in web development with a strong foundation in Java, JavaScript, Data Structures, and Object-Oriented Programming. Skilled across HTML, CSS, React.js, Node.js, Express.js, and MongoDB — passionate about building scalable software and starting a career as a Software Engineer.</p>
+  <div class="hero-rule"></div>
 </header>
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num mono">01</span><h2>About</h2></div>
+    <div class="sec-head"><span class="sec-idx mono">01</span><h2>About</h2></div>
     <div class="about-grid">
       <p>
-        I'm a final-year Computer Science Engineering student (2023–2027, VTU curriculum) focused on
-        full-stack development and placement preparation. I like turning ideas into working,
-        end-to-end products — from REST APIs to responsive React front ends — and I'm currently
-        deepening my Data Structures &amp; Algorithms practice ahead of campus placements.
+        I'm a final-year Computer Science Engineering student (2023–2027, VTU curriculum)
+        focused on full-stack development and placement preparation. I like turning ideas
+        into working, end-to-end products — from REST APIs to responsive React front ends —
+        and I'm currently deepening my Data Structures &amp; Algorithms practice ahead of
+        campus placements.
       </p>
-      <div class="stackfile">
-        <div class="term-bar">
-          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-          <div class="term-title">skills.json</div>
+      <div class="skill-card">
+        <div class="skill-group">
+          <div class="skill-label">Languages</div>
+          <div class="chip-row">
+            <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span>
+          </div>
         </div>
-        <div class="stack-body">
-          <div class="stack-group">
-            <div class="label">Languages</div>
-            <div class="pill-row">
-              <span class="pill">Java</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span>
-            </div>
+        <div class="skill-group">
+          <div class="skill-label">Frameworks &amp; Runtime</div>
+          <div class="chip-row">
+            <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span>
           </div>
-          <div class="stack-group">
-            <div class="label">Frameworks &amp; Runtime</div>
-            <div class="pill-row">
-              <span class="pill">React.js</span><span class="pill">Node.js</span><span class="pill">Express.js</span>
-            </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Data &amp; APIs</div>
+          <div class="chip-row">
+            <span class="chip">MongoDB</span><span class="chip">REST APIs</span>
           </div>
-          <div class="stack-group">
-            <div class="label">Data &amp; APIs</div>
-            <div class="pill-row">
-              <span class="pill">MongoDB</span><span class="pill">REST APIs</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <div class="label">Foundations</div>
-            <div class="pill-row">
-              <span class="pill">Data Structures</span><span class="pill">OOP</span>
-            </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Foundations</div>
+          <div class="chip-row">
+            <span class="chip">Data Structures</span><span class="chip">OOP</span>
           </div>
         </div>
       </div>
@@ -255,19 +214,17 @@
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num mono">02</span><h2>Projects</h2></div>
+    <div class="sec-head"><span class="sec-idx mono">02</span><h2>Selected Work</h2></div>
 
     <div class="proj">
-      <div class="proj-tabs">
-        <div class="proj-tab active">ai-interview-platform.jsx</div>
-      </div>
-      <div class="proj-body">
+      <div class="proj-idx mono">01</div>
+      <div>
         <div class="proj-top">
           <h3>AI-Driven Technical Interview Platform</h3>
-          <span class="proj-flag">flagship</span>
+          <span class="proj-flag">Flagship</span>
         </div>
         <div class="proj-stack">
-          <span class="pill">MERN Stack</span><span class="pill">Stream SDK</span><span class="pill">OpenAI API</span>
+          <span>MERN Stack</span><span>Stream SDK</span><span>OpenAI API</span>
         </div>
         <ul>
           <li>Full-stack platform for conducting technical interviews with AI-assisted question flow.</li>
@@ -278,16 +235,10 @@
     </div>
 
     <div class="proj">
-      <div class="proj-tabs">
-        <div class="proj-tab active">currency-converter.js</div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-top">
-          <h3>Currency Converter App</h3>
-        </div>
-        <div class="proj-stack">
-          <span class="pill">JavaScript</span><span class="pill">REST API</span>
-        </div>
+      <div class="proj-idx mono">02</div>
+      <div>
+        <div class="proj-top"><h3>Currency Converter App</h3></div>
+        <div class="proj-stack"><span>JavaScript</span><span>REST API</span></div>
         <ul>
           <li>Integrated a REST API to fetch live exchange rates.</li>
           <li>Implemented async/await with basic error handling.</li>
@@ -297,16 +248,10 @@
     </div>
 
     <div class="proj">
-      <div class="proj-tabs">
-        <div class="proj-tab active">amazon-clone.html</div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-top">
-          <h3>Amazon Clone</h3>
-        </div>
-        <div class="proj-stack">
-          <span class="pill">HTML</span><span class="pill">CSS</span>
-        </div>
+      <div class="proj-idx mono">03</div>
+      <div>
+        <div class="proj-top"><h3>Amazon Clone</h3></div>
+        <div class="proj-stack"><span>HTML</span><span>CSS</span></div>
         <ul>
           <li>Static recreation of the Amazon storefront layout, focused on pixel-level UI accuracy.</li>
           <li>Built with plain HTML and CSS to sharpen fundamentals in responsive layout.</li>
@@ -319,7 +264,7 @@
 
 <section id="education">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num mono">03</span><h2>Education &amp; Certifications</h2></div>
+    <div class="sec-head"><span class="sec-idx mono">03</span><h2>Education &amp; Certifications</h2></div>
 
     <div class="edu-item">
       <div class="edu-tag mono">2023 — 2027</div>
@@ -330,7 +275,7 @@
     </div>
 
     <div class="edu-item">
-      <div class="edu-tag mono">OCT 2025</div>
+      <div class="edu-tag mono">Oct 2025</div>
       <div class="edu-body">
         <h3>Value Added Program — "Next Gen Intelligence: AI Building the Future of Technology"</h3>
         <p>Dept. of CSE, Acharya Institute of Technology</p>
@@ -354,22 +299,11 @@
   </div>
 </section>
 
-<footer>
-  built by santosh · <span id="year"></span>
+<footer class="wrap">
+  built by Santosh · <span id="year"></span>
 </footer>
 
 <script>
-  const text = "Santosh Managanvi — CSE student · MERN stack developer";
-  const el = document.getElementById('typed');
-  let i = 0;
-  function type(){
-    if(i <= text.length){
-      el.textContent = text.slice(0, i);
-      i++;
-      setTimeout(type, 32);
-    }
-  }
-  type();
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
